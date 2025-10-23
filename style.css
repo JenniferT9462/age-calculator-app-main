@@ -1,0 +1,171 @@
+/* Placeholder CSS: Add this to your style.css */
+
+/* Define Colors and Fonts from the Style Guide (replace with actual values) */
+:root {
+    --clr-primary-purple: hsl(259, 100%, 65%); /* For Button/Results */
+    --clr-primary-light-red: hsl(0, 100%, 67%); /* For Errors */
+    
+    --clr-neutral-white: hsl(0, 0%, 100%);
+    --clr-neutral-off-white: hsl(0, 0%, 94%);
+    --clr-neutral-light-grey: hsl(0, 1%, 74%);
+    --clr-neutral-smoky-grey: hsl(0, 0%, 50%); /* For Labels/Placeholders */
+    --clr-neutral-off-black: hsl(0, 0%, 8%); /* For Results/Input Text */
+
+    /* Fonts: Replace with your chosen font-family (Poppins, etc.) */
+    --ff-heading: 'Poppins', sans-serif;
+    --ff-body: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--clr-neutral-off-white);
+    font-family: var(--ff-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    flex-direction: column;
+}
+
+.age-calculator-card {
+    background-color: var(--clr-neutral-white);
+    padding: 3rem;
+    border-radius: 1rem 1rem 6rem 1rem; /* Specific border-radius for the design */
+    max-width: 800px;
+    width: 90%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Input Section Styling --- */
+.input-group {
+    display: flex;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.input-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--clr-neutral-smoky-grey);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.input-field input {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--clr-neutral-light-grey);
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--clr-neutral-off-black);
+    width: 100px; /* Adjust width as needed for desktop */
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: var(--clr-primary-purple);
+}
+
+/* Error Message Styling */
+.error-message {
+    color: var(--clr-primary-light-red);
+    font-style: italic;
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    height: 1.2rem; /* Reserve space to prevent layout shift */
+}
+
+/* --- ERROR STATES TOGGLED BY JAVASCRIPT --- */
+.input-field label.error {
+    color: var(--clr-primary-light-red);
+}
+
+.input-field input.error {
+    border-color: var(--clr-primary-light-red);
+}
+/* ------------------------------------------- */
+
+/* --- Submission Section Styling --- */
+.submit-section {
+    position: relative;
+    display: flex;
+    justify-content: flex-end; /* Align button to the right for desktop */
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--clr-neutral-light-grey);
+}
+
+#calculate-btn {
+    background-color: var(--clr-primary-purple);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: absolute; /* Position over the divider */
+    top: -30px; /* Half the button height up */
+    transition: background-color 0.3s;
+}
+
+#calculate-btn:hover {
+    background-color: var(--clr-neutral-off-black);
+}
+
+/* --- Results Section Styling --- */
+.results-section {
+    padding-top: 1rem;
+    font-size: 3.5rem; /* Adjust size for desktop */
+    font-weight: 800; /* Extra bold */
+    font-style: italic;
+    line-height: 1.1;
+}
+
+.results-section p {
+    margin: 0;
+    padding: 0.25rem 0;
+}
+
+.results-section span {
+    color: var(--clr-primary-purple);
+    margin-right: 0.5rem;
+}
+
+/* --- Media Queries for Mobile/Desktop Adjustments --- */
+@media (max-width: 768px) {
+    .age-calculator-card {
+        padding: 2rem 1.5rem;
+        border-radius: 1rem 1rem 5rem 1rem;
+    }
+
+    .input-group {
+        gap: 1rem;
+    }
+
+    .input-field input {
+        width: 100%;
+    }
+
+    .submit-section {
+        justify-content: center; /* Center button for mobile */
+    }
+    
+    #calculate-btn {
+        width: 50px;
+        height: 50px;
+        top: -25px;
+    }
+
+    .results-section {
+        font-size: 2.8rem;
+    }
+}
